@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import MovieGrid from "../components/MovieGrid";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
-import { getPopularMovies } from "../services/movieService";
+import { getTrendingMovies } from "../services/movieService";
 
-function Home({ movies, favorites, setFavorites }) {
-  const [popularMovies, setPopularMovies] = useState([]);
+function Home({ favorites, setFavorites }) {
+  const [trendingMovies, setTrendingMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedGenre, setSelectedGenre] = useState("All");
 
   useEffect(() => {
     const fetchMovies = async () => {
@@ -15,11 +16,11 @@ function Home({ movies, favorites, setFavorites }) {
         setLoading(true);
         setError(null);
 
-        const movieData = await getPopularMovies();
-        setPopularMovies(movieData);
+        const movieData = await getTrendingMovies();
+        setTrendingMovies(movieData);
       } catch (err) {
         setError("Failed to load movies. Please try again later.");
-        setPopularMovies([]);
+        setTrendingMovies([]);
       } finally {
         setLoading(false);
       }
@@ -27,8 +28,6 @@ function Home({ movies, favorites, setFavorites }) {
 
     fetchMovies();
   }, []);
-
-  const displayMovies = movies.length > 0 ? movies : popularMovies;
 
   if (loading) {
     return (
@@ -46,15 +45,39 @@ function Home({ movies, favorites, setFavorites }) {
     );
   }
 
+  const filteredMovies =
+  selectedGenre === "All"
+    ? trendingMovies
+    : trendingMovies.filter((movie) =>
+        movie.genre_ids?.includes(Number(selectedGenre))
+      );
+
   return (
     <main className="main-content">
       <div className="content-header">
-        <h2>{movies.length > 0 ? "Search Results" : "Popular Movies"}</h2>
-        <p>Discover and save your favorite films</p>
+        <h2>Trending Movies</h2>
+        <div className="genre-filter">
+          <label htmlFor="genre">Genre:</label>
+
+          <select
+            id="genre"
+            value={selectedGenre}
+            onChange={(e) => setSelectedGenre(e.target.value)}
+          >
+            <option value="All">All Genres</option>
+            <option value="28">Action</option>
+            <option value="35">Comedy</option>
+            <option value="18">Drama</option>
+            <option value="27">Horror</option>
+            <option value="878">Science Fiction</option>
+          </select>
+        </div>
+
+        <p>Discover trending films</p>
       </div>
 
       <MovieGrid 
-        movies={displayMovies}
+        movies={filteredMovies}
         favorites={favorites}
         setFavorites={setFavorites}
       />

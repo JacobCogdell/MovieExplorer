@@ -6,11 +6,12 @@ import Favorites from './pages/Favorites';
 import './App.css';
 import { MovieProvider } from "./contexts/MovieContext";
 import Watchlist from './pages/Watchlist';
-
+import MovieDetails from './pages/MovieDetails';
+import SearchResults from "./pages/SearchResults";
+import Profile from "./pages/Profile";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 function App() {
-  // Search results (shared by Header + Home)
-  const [searchResults, setSearchResults] = useState([]);
 
   // Favorites stored in localStorage
   const [favorites, setFavorites] = useState(() => {
@@ -24,17 +25,17 @@ function App() {
   }, [favorites]);
 
   return (
+    <ThemeProvider>
     <MovieProvider>
       <Router>
         <div className="app">
-          <Header setSearchResults={setSearchResults} />
+          <Header />
 
           <Routes>
             <Route 
               path="/" 
               element={
                 <Home 
-                  movies={searchResults} 
                   favorites={favorites} 
                   setFavorites={setFavorites}
                 />
@@ -55,10 +56,41 @@ function App() {
                 />
                }
             />
+
+            <Route
+              path="/movie/:id"
+              element={
+                <MovieDetails
+                  favorites={favorites}
+                  setFavorites={setFavorites}
+                />
+              }
+            />
+    
+            <Route
+              path="/search"
+              element={
+                <SearchResults
+                  favorites={favorites}
+                  setFavorites={setFavorites}
+                />
+              }
+            />
+
+            <Route
+              path="/profile"
+              element={
+                <Profile
+                  favorites={favorites}
+                />
+              }
+            />
+
           </Routes>
         </div>
       </Router>
     </MovieProvider>
+    </ThemeProvider>
   );
 }
 

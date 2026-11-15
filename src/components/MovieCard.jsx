@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { MovieContext } from "../contexts/MovieContext";
+import { Link } from "react-router-dom";
 
 function MovieCard({ movie, favorites, setFavorites }) {
   // Watchlist context
@@ -27,14 +28,18 @@ function MovieCard({ movie, favorites, setFavorites }) {
   return (
     <div className="movie-card">
       <div className="movie-poster">
-        <img 
-          src={posterUrl}
-          alt={movie.title}
-        />
+        <Link to={`/movie/${movie.id}`}>
+          <img 
+            src={posterUrl}
+            alt={movie.title}
+          />
+        </Link>
       </div>
 
       <div className="movie-info">
-        <h3 className="movie-title">{movie.title}</h3>
+        <Link to={`/movie/${movie.id}`}>
+          <h3 className="movie-title">{movie.title}</h3>
+        </Link>
 
         <div className="movie-details">
           <span className="movie-rating">⭐ {movie.vote_average}</span>

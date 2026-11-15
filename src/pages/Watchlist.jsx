@@ -9,7 +9,7 @@ function Watchlist({ favorites, setFavorites }) {
     <main className="main-content">
       <div className="content-header">
         <h2>My Watchlist</h2>
-        <p>Movies you’ve saved to watch later</p>
+        <p>Movies you saved to watch later</p>
       </div>
 
       {watchlist.length > 0 ? (

@@ -1,29 +1,26 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { searchMovies } from "../services/movieService";
+import { Link, useNavigate } from "react-router-dom";
 
-function Header({ setSearchResults }) {
+function Header() {
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
 
-  const handleSearch = async () => {
-    if (query.trim() === "") {
-      setSearchResults([]); // Clear results if input is empty
-      return;
-    }
+const handleSearch = () => {
+  if (!query.trim()) return;
 
-    const results = await searchMovies(query);
-    setSearchResults(results);
-  };
+  navigate(`/search?q=${encodeURIComponent(query)}`);
+};
 
   return (
     <header className="header">
       <div className="header-content">
-        <Link to="/" className="app-title">MovieShelf</Link>
+        <Link to="/" className="app-title">Movie Explorer</Link>
 
         <nav className="nav-links">
           <Link to="/" className="nav-link">Home</Link>
           <Link to="/watchlist" className="nav-link">Watchlist</Link>
           <Link to="/favorites" className="nav-link">Favorites</Link>
+          <Link to="/profile" className="nav-link">Profile</Link>
         </nav>
 
         <div className="search-container">
@@ -33,6 +30,11 @@ function Header({ setSearchResults }) {
             className="search-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleSearch();
+              }
+            }}
           />
 
           <button 
@@ -41,6 +43,7 @@ function Header({ setSearchResults }) {
           >
             Search
           </button>
+
         </div>
       </div>
     </header>
