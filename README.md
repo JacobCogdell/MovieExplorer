@@ -6,7 +6,7 @@
 
 Movie Explorer is a React Single Page Application (SPA) that allows users to discover and explore movies using data from The Movie Database (TMDB) API. Users can browse trending movies, search for specific titles, view detailed movie information, save favorite movies, maintain a personal watchlist, and customize the application's visual theme.
 
-The application was developed as part of a React SPA project and demonstrates API integration, client-side routing, state management, local storage persistence, responsive design, and React Context usage.
+The application was developed as part of a React SPA project and demonstrates API integration, client-side routing, protected routes, authentication state management, local storage persistence, responsive design, automated testing, and React Context usage.
 
 ---
 
@@ -37,13 +37,21 @@ Movie fans often need to visit multiple websites to find movie ratings, details,
 
 ### State Management
 
-- React Context API
+- Movie Context
+- Theme Context
+- Auth Context
 - React Hooks
   - useState
   - useEffect
   - useContext
   - useParams
   - useSearchParams
+
+### Authentication
+
+- React Context API
+- Protected Routes
+- localStorage Persistence
 
 ### External API
 
@@ -102,6 +110,13 @@ Movie fans often need to visit multiple websites to find movie ratings, details,
 - Light Mode
 - Theme persistence using localStorage
 
+### Authentication
+
+- Login page with form validation
+- Authentication state management using React Context API
+- Protected routes for Favorites, Watchlist, and Profile pages
+- Persistent login state using localStorage
+- Logout functionality with authentication cleanup
 ---
 
 ## Available Routes
@@ -111,9 +126,10 @@ Movie fans often need to visit multiple websites to find movie ratings, details,
 | `/` | Home page displaying trending movies |
 | `/search?q=movie` | Search results page |
 | `/movie/:id` | Movie details page |
-| `/favorites` | Favorite movies |
-| `/watchlist` | Personal watchlist |
-| `/profile` | User profile and settings |
+| `/favorites` | Protected Favorites page |
+| `/watchlist` | Protected watchlist page |
+| `/profile` | Protected profile and settings page |
+| `/login` |	User login page |
 
 ---
 
@@ -122,7 +138,7 @@ Movie fans often need to visit multiple websites to find movie ratings, details,
 ### Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/JacobCogdell/MovieExplorer.git
 cd movie-explorer
 ```
 
@@ -219,15 +235,45 @@ VITE_TMDB_API_KEY
 See `package.json` for the complete dependency list.
 
 ---
+## Testing
+
+Movie Explorer includes automated unit testing using:
+
+- Vitest
+- React Testing Library
+- Jest DOM
+- User Event
+
+### Test Coverage
+
+The test suite includes validation of:
+
+- Component rendering
+- Search functionality
+- React Router navigation
+- Authentication state management
+- Context API functionality
+- Theme switching
+- Movie watchlist functionality
+- API integration and error handling
+
+### Running Tests
+
+```bash
+npm run test
+```
+
+### Current Test Results
+
+- 8 test files
+- 14 passing tests
 
 ## Deployment
 
 ### Deployment URL
 
-Add your Vercel URL here after deployment:
-
 ```text
-https://your-project-name.vercel.app
+https://movie-explorer-pi-nine.vercel.app/
 ```
 
 ### Deployment Process
@@ -271,7 +317,7 @@ VITE_TMDB_API_KEY
 ## Known Issues
 
 - Search results, Movie Images, and cast information are dependent on TMDB API availability.
-
+- Current authentication is implemented as a front-end demonstration using React Context and localStorage rather than a production backend authentication service.
 ---
 
 ## Future Enhancements
@@ -280,8 +326,7 @@ Potential future improvements include:
 
 - Delete Your Watchlist / Favorites
 - Improvements to Small Form Factor layout
-- User authentication
-- Persistent cloud-based user accounts
+- Full JWT authentication with backend services
 - Movie reviews and ratings
 - Recently viewed movies section
 - Streaming service availability
