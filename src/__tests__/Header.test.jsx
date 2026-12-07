@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import Header from "../components/Header";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
+import { AuthProvider } from "../contexts/AuthContext";
 
 const mockNavigate = vi.fn();
 
@@ -20,9 +21,11 @@ describe("Header", () => {
     const user = userEvent.setup();
 
     render(
-      <MemoryRouter>
-        <Header />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter>
+          <Header />
+        </MemoryRouter>
+      </AuthProvider>
     );
 
     const input = screen.getByPlaceholderText(
@@ -46,9 +49,11 @@ describe("Header", () => {
     const user = userEvent.setup();
 
     render(
-      <MemoryRouter>
-        <Header />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter>
+          <Header />
+        </MemoryRouter>
+      </AuthProvider>
     );
 
     await user.click(
